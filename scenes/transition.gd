@@ -1,3 +1,4 @@
+class_name Transition
 extends CanvasLayer
 
 signal transition_finished

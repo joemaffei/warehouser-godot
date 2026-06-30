@@ -1,9 +1,9 @@
-[gd_scene load_steps=19 format=3 uid="uid://c6flcreju6k0v"]
+[gd_scene format=3 uid="uid://c6flcreju6k0v"]
 
 [ext_resource type="Shader" uid="uid://dcc7il3iw2g1q" path="res://scripts/scroll_bkgd.gdshader" id="1_0wfyh"]
 [ext_resource type="Script" uid="uid://dycbc6ub7wr13" path="res://scenes/gamecontroller.gd" id="1_trceg"]
 [ext_resource type="Texture2D" uid="uid://cprgis7b7ji1w" path="res://sprites/pattern_32.png" id="3_jkv2x"]
-[ext_resource type="PackedScene" uid="uid://b7uigxtuvsmbw" path="res://levels/level_1.tscn" id="4_jkv2x"]
+[ext_resource type="PackedScene" uid="uid://bhs5xoqrlcrxe" path="res://levels/welcome.tscn" id="4_jkv2x"]
 [ext_resource type="LabelSettings" uid="uid://dlbdu8ymnma1v" path="res://scenes/main_label.tres" id="5_jbj1t"]
 [ext_resource type="Texture2D" uid="uid://d7rtuffr1du5" path="res://sprites/dpad.png" id="6_a8y0u"]
 [ext_resource type="Texture2D" uid="uid://ca662gjaw2eju" path="res://sprites/dpad_up.png" id="7_jkv2x"]
@@ -42,13 +42,13 @@ frame_0/texture = ExtResource("11_0ld40")
 frame_1/texture = ExtResource("12_gqmmt")
 frame_1/duration = 1.0
 
-[node name="GameController" type="Node"]
+[node name="GameController" type="Node" unique_id=2139712322]
 script = ExtResource("1_trceg")
 
-[node name="Background" type="CanvasLayer" parent="."]
+[node name="Background" type="CanvasLayer" parent="." unique_id=418616102]
 layer = -1
 
-[node name="ColorRect" type="ColorRect" parent="Background"]
+[node name="ColorRect" type="ColorRect" parent="Background" unique_id=1429202551]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -58,29 +58,31 @@ offset_right = 160.0
 offset_bottom = 90.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.4509804, 0.84313726, 0.9019608, 1)
+color = Color(0.09803922, 0.078431375, 0.14509805, 1)
 
-[node name="TextureRect" type="TextureRect" parent="Background"]
+[node name="TextureRect" type="TextureRect" parent="Background" unique_id=1422380169]
+visible = false
 material = SubResource("ShaderMaterial_jyhfs")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -160.0
-offset_top = -90.0
+offset_top = -91.0
 offset_right = 160.0
-offset_bottom = 90.0
+offset_bottom = 89.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_jkv2x")
 stretch_mode = 6
 
-[node name="Gameplay" type="Node2D" parent="."]
+[node name="Gameplay" type="Node2D" parent="." unique_id=1185722279]
 
-[node name="Level1" parent="Gameplay" instance=ExtResource("4_jkv2x")]
+[node name="Welcome" parent="Gameplay" unique_id=489178705 instance=ExtResource("4_jkv2x")]
 
-[node name="UI" type="CanvasLayer" parent="."]
+[node name="UI" type="CanvasLayer" parent="." unique_id=132162075]
+visible = false
 
-[node name="LeftContainer" type="MarginContainer" parent="UI"]
+[node name="LeftContainer" type="MarginContainer" parent="UI" unique_id=360628958]
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -92,20 +94,20 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="HBoxContainer" parent="UI/LeftContainer"]
+[node name="VBoxContainer" type="HBoxContainer" parent="UI/LeftContainer" unique_id=833934480]
 layout_mode = 2
 
-[node name="Movement" type="Label" parent="UI/LeftContainer/VBoxContainer"]
+[node name="Movement" type="Label" parent="UI/LeftContainer/VBoxContainer" unique_id=199260950]
 layout_mode = 2
 text = "How to move:"
 label_settings = ExtResource("5_jbj1t")
 
-[node name="DPad" type="TextureRect" parent="UI/LeftContainer/VBoxContainer"]
+[node name="DPad" type="TextureRect" parent="UI/LeftContainer/VBoxContainer" unique_id=1646482059]
 layout_mode = 2
 texture = SubResource("AnimatedTexture_yc10j")
 stretch_mode = 2
 
-[node name="RightContainer" type="MarginContainer" parent="UI"]
+[node name="RightContainer" type="MarginContainer" parent="UI" unique_id=798266117]
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
@@ -120,36 +122,36 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="HBoxContainer" parent="UI/RightContainer"]
+[node name="VBoxContainer" type="HBoxContainer" parent="UI/RightContainer" unique_id=146751279]
 layout_mode = 2
 
-[node name="Restart" type="Label" parent="UI/RightContainer/VBoxContainer"]
+[node name="Restart" type="Label" parent="UI/RightContainer/VBoxContainer" unique_id=1302935286]
 layout_mode = 2
 text = "Restart:"
 label_settings = ExtResource("5_jbj1t")
 
-[node name="Button" type="TextureRect" parent="UI/RightContainer/VBoxContainer"]
+[node name="Button" type="TextureRect" parent="UI/RightContainer/VBoxContainer" unique_id=800733290]
 layout_mode = 2
 texture = SubResource("AnimatedTexture_jscy8")
 stretch_mode = 2
 
-[node name="Or" type="Label" parent="UI/RightContainer/VBoxContainer"]
+[node name="Or" type="Label" parent="UI/RightContainer/VBoxContainer" unique_id=1170605114]
 layout_mode = 2
 text = "or"
 label_settings = ExtResource("5_jbj1t")
 
-[node name="Key" type="TextureRect" parent="UI/RightContainer/VBoxContainer"]
+[node name="Key" type="TextureRect" parent="UI/RightContainer/VBoxContainer" unique_id=1356830146]
 layout_mode = 2
 texture = ExtResource("14_jkv2x")
 
-[node name="SceneTransition" parent="UI" instance=ExtResource("14_a8y0u")]
+[node name="SceneTransition" parent="UI" unique_id=432998223 instance=ExtResource("14_a8y0u")]
 layer = 3
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=902197925]
 stream = ExtResource("15_jkv2x")
 volume_db = -6.0
 bus = &"Music"
 parameters/looping = true
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=954409335]
 offset = Vector2(160, 90)

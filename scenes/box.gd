@@ -1,28 +1,29 @@
-extends AnimatableBody2D
 class_name Box
+extends AnimatableBody2D
+
+signal tween_finished
 
 const tile_size: Vector2 = Vector2(16, 16)
 var sprite_tween: Tween
 var moving = false
+var loaded = false
 
-@export var tween_duration := 0.185
-@onready var ray_up := $RayCastUp
-@onready var ray_down := $RayCastDown
-@onready var ray_left := $RayCastLeft
-@onready var ray_right := $RayCastRight
+@onready var rays: Dictionary[Vector2, RayCast2D] = {
+	Vector2(0, -1): $RayCastUp,
+	Vector2(0, 1): $RayCastDown,
+	Vector2(-1, 0): $RayCastLeft,
+	Vector2(1, 0): $RayCastRight
+}
 
-## Returns [code]True[/code] if theres no collision on specified direction.
 func can_move(dir: Vector2) -> bool:
-	if dir == Vector2(0, -1):
-		return !ray_up.is_colliding()
-	elif dir == Vector2(0, 1):
-		return !ray_down.is_colliding()
-	elif dir == Vector2(-1, 0):
-		return !ray_left.is_colliding()
-	else:
-		return !ray_right.is_colliding()
+	print(name, " ", get_stack()[0]["function"], " ", dir)
+	var ray = rays[dir]
+	if not ray.is_colliding(): return true
+	var collider = ray.get_collider()
+	if collider is Truck:
+		return collider.ready_to_load
+	return false
 
-## Moves this object to specified direction. [br]
 func push(dir: Vector2) -> void:
 	moving = true
 	global_position += dir * tile_size
@@ -30,9 +31,10 @@ func push(dir: Vector2) -> void:
 	
 	if sprite_tween:
 		sprite_tween.kill()
+		
 	sprite_tween = create_tween()
 	sprite_tween.set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-	sprite_tween.tween_property($Sprite2D, "global_position", global_position, tween_duration).set_trans(Tween.TRANS_SINE)
-	sprite_tween.tween_callback(func():
-		moving = false
-	)
+	sprite_tween.tween_property($Sprite2D, "global_position", global_position, Global.tween_duration)
+	await sprite_tween.finished	
+	moving = false
+	tween_finished.emit()

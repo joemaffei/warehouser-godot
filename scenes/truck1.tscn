@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://if2eqikkyw7x"]
+
+[ext_resource type="Script" uid="uid://dfjx103bye3d7" path="res://scripts/truck.gd" id="1_0pc2e"]
+[ext_resource type="Texture2D" uid="uid://cihianai4mt8" path="res://sprites/AllColors.png" id="1_7t6ht"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k2pn6"]
+atlas = ExtResource("1_7t6ht")
+region = Rect2(210, 270, 16, 18)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_be7s2"]
+atlas = ExtResource("1_7t6ht")
+region = Rect2(224, 270, 15, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0pc2e"]
+size = Vector2(14, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mtbpc"]
+size = Vector2(30, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mt8ci"]
+size = Vector2(14, 14)
+
+[node name="Truck1" type="AnimatableBody2D" unique_id=1638913029]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_0pc2e")
+capacity = 1
+
+[node name="Back1" type="Sprite2D" parent="." unique_id=939602073]
+texture = SubResource("AtlasTexture_k2pn6")
+centered = false
+
+[node name="Front" type="Sprite2D" parent="." unique_id=1686895927]
+position = Vector2(16, 0)
+texture = SubResource("AtlasTexture_be7s2")
+centered = false
+
+[node name="CargoArea" type="Area2D" parent="." unique_id=1407827491]
+collision_layer = 0
+collision_mask = 4
+
+[node name="BoxCollider" type="CollisionShape2D" parent="CargoArea" unique_id=1009675608]
+position = Vector2(8, 8)
+shape = SubResource("RectangleShape2D_0pc2e")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=294826041]
+position = Vector2(16, 8)
+shape = SubResource("RectangleShape2D_mtbpc")
+
+[node name="LoadingArea" type="Area2D" parent="." unique_id=1207735525]
+position = Vector2(-8, 8)
+collision_layer = 8
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LoadingArea" unique_id=1161166792]
+shape = SubResource("RectangleShape2D_mt8ci")

@@ -1,9 +1,9 @@
-extends Node
 class_name GameController
+extends Node
 
 @onready var gameplay = $Gameplay
 @onready var transition = $UI/SceneTransition
-@onready var audioplayer = $AudioStreamPlayer
+#@onready var audioplayer = $AudioStreamPlayer 
 @onready var camera = $Camera2D
 
 var current_level: Level = null
@@ -27,7 +27,7 @@ func _ready() -> void:
 		transition.get_child(0).material.set("shader_parameter/diagonal", true)
 		transition.fade_out()
 		await  transition.transition_finished
-		audioplayer.play()
+		#audioplayer.play()
 		current_level.init_player()
 
 # Changes camera zoom based on viewport size
@@ -80,7 +80,7 @@ func _on_size_changed():
 # Handles scene loading and transition
 func _on_level_completed():
 	print("[GameController]: Level Completed!")
-	await get_tree().create_timer(0.5).timeout
+	#await get_tree().create_timer(0.5).timeout
 	
 	transition.fade_in()
 	await transition.transition_finished
